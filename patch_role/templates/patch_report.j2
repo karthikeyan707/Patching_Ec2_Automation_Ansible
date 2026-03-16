@@ -1,0 +1,18 @@
+Patch Summary for {{ inventory_hostname }}
+===============================
+
+Updated Packages:
+{% if update_result.results is defined %}
+{% for pkg in update_result.results %}
+- {{ pkg.name }} : {{ pkg.version }}
+{% endfor %}
+{% else %}
+All packages are up to date
+{% endif %}
+
+Kernel Updated:
+{{ 'Yes' if 'kernel' in kernel_update.stdout else 'No' }}
+
+Reboot Performed:
+{{ 'Yes' if 'kernel' in kernel_update.stdout else 'No' }}
+

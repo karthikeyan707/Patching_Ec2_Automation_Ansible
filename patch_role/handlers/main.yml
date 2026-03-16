@@ -1,0 +1,8 @@
+---
+- name: Reboot if kernel updated
+  ansible.builtin.reboot:
+    reboot_timeout: 600
+  when: 
+    - "'kernel' in kernel_update.stdout"
+    - "(ansible_date_time.epoch | int | strftime('%a %b %e')) in kernel_update.stdout"
+

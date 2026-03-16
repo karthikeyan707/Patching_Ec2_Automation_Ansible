@@ -1,0 +1,10 @@
+all:
+  vars:
+    ansible_ssh_private_key_file: "/home/karthi/ansible/.ssh/patch_server.pem"
+    ansible_user: ec2-user
+  hosts:
+    web1:
+      ansible_host: 35.94.163.240
+    web2:
+      ansible_host: 35.86.238.32
+

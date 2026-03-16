@@ -1,0 +1,17 @@
+---
+- name: Update all packages
+  ansible.builtin.yum:
+    name: "*"
+    state: latest
+  register: update_result
+
+- name: Check if kernel was updated
+  ansible.builtin.shell: "rpm -q --last | grep '{{ kernel_package }}' | head -n1"
+  register: kernel_update
+  notify: Reboot if kernel updated
+
+- name: Generate patch summary
+  ansible.builtin.template:
+    src: patch_report.j2
+    dest: "{{ report_path }}"
+

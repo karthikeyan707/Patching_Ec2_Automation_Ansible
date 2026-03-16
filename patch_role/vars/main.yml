@@ -1,0 +1,4 @@
+---
+report_path: "/tmp/patch_report_{{ inventory_hostname }}.txt"
+kernel_package: "kernel*"
+
